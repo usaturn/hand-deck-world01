@@ -1,9 +1,14 @@
 import { SpawnPoint } from '@xrift/world-components'
-import { RigidBody } from '@react-three/rapier'
-import { useRef } from 'react'
-import { Mesh } from 'three'
+import { CardSoldiers } from './components/CardSoldiers'
+import { CheshireCat } from './components/CheshireCat'
+import { GiantMushrooms } from './components/GiantMushrooms'
+import { Ground } from './components/Ground'
+import { HeartArch } from './components/HeartArch'
+import { Hedges } from './components/Hedges'
+import { Pond } from './components/Pond'
 import { Skybox } from './components/Skybox'
-import { COLORS, WORLD_CONFIG } from './constants'
+import { TeaParty } from './components/TeaParty'
+import { SPAWN } from './constants'
 
 export interface WorldProps {
   position?: [number, number, number]
@@ -11,66 +16,40 @@ export interface WorldProps {
 }
 
 export const World: React.FC<WorldProps> = ({ position = [0, 0, 0], scale = 1 }) => {
-  const groundRef = useRef<Mesh>(null)
-  const worldSize = WORLD_CONFIG.size * scale
-  const wallHeight = WORLD_CONFIG.wallHeight * scale
-  const wallThickness = WORLD_CONFIG.wallThickness * scale
-
   return (
     <group position={position} scale={scale}>
-
       {/* ========== 環境・照明 ========== */}
       <Skybox radius={500} />
-      <ambientLight intensity={0.3} />
+      <ambientLight intensity={0.35} />
+      <hemisphereLight color="#bfe9ff" groundColor="#6fbf5a" intensity={0.8} />
       <directionalLight
         position={[5, 10, 5]}
-        intensity={1.5}
+        color="#fff2d9"
+        intensity={1.6}
         castShadow
-        shadow-mapSize-width={512}
-        shadow-mapSize-height={512}
+        shadow-mapSize-width={1024}
+        shadow-mapSize-height={1024}
         shadow-camera-far={80}
-        shadow-camera-left={-30}
-        shadow-camera-right={30}
-        shadow-camera-top={30}
-        shadow-camera-bottom={-30}
+        shadow-camera-left={-25}
+        shadow-camera-right={25}
+        shadow-camera-top={25}
+        shadow-camera-bottom={-25}
       />
-      <RigidBody type="fixed" colliders="cuboid" restitution={0} friction={0}>
-        <mesh ref={groundRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
-          <planeGeometry args={[worldSize, worldSize]} />
-          <meshLambertMaterial color={COLORS.ground} />
-        </mesh>
-      </RigidBody>
 
-      {/* ========== 壁 ========== */}
-      <RigidBody type="fixed" colliders="cuboid" restitution={0} friction={0}>
-        <mesh position={[worldSize / 2, wallHeight / 2, 0]} castShadow>
-          <boxGeometry args={[wallThickness, wallHeight, worldSize]} />
-          <meshLambertMaterial color={COLORS.wall} />
-        </mesh>
-      </RigidBody>
-      <RigidBody type="fixed" colliders="cuboid" restitution={0} friction={0}>
-        <mesh position={[-worldSize / 2, wallHeight / 2, 0]} castShadow>
-          <boxGeometry args={[wallThickness, wallHeight, worldSize]} />
-          <meshLambertMaterial color={COLORS.wall} />
-        </mesh>
-      </RigidBody>
-      <RigidBody type="fixed" colliders="cuboid" restitution={0} friction={0}>
-        <mesh position={[0, wallHeight / 2, worldSize / 2]} castShadow>
-          <boxGeometry args={[worldSize, wallHeight, wallThickness]} />
-          <meshLambertMaterial color={COLORS.wall} />
-        </mesh>
-      </RigidBody>
-      <RigidBody type="fixed" colliders="cuboid" restitution={0} friction={0}>
-        <mesh position={[0, wallHeight / 2, -worldSize / 2]} castShadow>
-          <boxGeometry args={[worldSize, wallHeight, wallThickness]} />
-          <meshLambertMaterial color={COLORS.wall} />
-        </mesh>
-      </RigidBody>
+      {/* ========== 地面・生け垣 ========== */}
+      <Ground />
+      <Hedges />
+
+      {/* ========== 庭の飾り ========== */}
+      <TeaParty />
+      <GiantMushrooms />
+      <Pond />
+      <CardSoldiers />
+      <HeartArch />
+      <CheshireCat />
 
       {/* ========== スポーン ========== */}
-      <group position={[0, 0, 8]}>
-        <SpawnPoint />
-      </group>
+      <SpawnPoint position={SPAWN.position} yaw={SPAWN.yaw} />
     </group>
   )
 }

@@ -1,7 +1,7 @@
 {
   "name": "@xrift/hand-deck-world01",
   "version": "0.1.0",
-  "description": "XRift world template for creating WebXR experiences with React Three Fiber and physics simulation",
+  "description": "Alice in Wonderland themed XRift world",
   "type": "module",
   "main": "./dist/remoteEntry.js",
   "module": "./dist/remoteEntry.js",
