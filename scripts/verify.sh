@@ -6,7 +6,7 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 git diff --check "$(git hash-object -t tree /dev/null)" HEAD
 npm ci --no-audit --no-fund
 npm run typecheck
-node --test scripts/check-report.test.mjs
+node --test scripts/check-assets.test.mjs scripts/check-report.test.mjs
 rm -rf -- dist
 npm run build
 
