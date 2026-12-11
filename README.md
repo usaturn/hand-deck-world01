@@ -156,5 +156,6 @@ MIT
 
 - テンプレート: `WebXR-JP/xrift-world-template` の `21af15dfded7c0abc6493eed4f486782dc01f9e6`（`xrift create world` で生成）
 - 検証入口: `./scripts/verify.sh`（依存の導入・型チェック・`dist/` を消してからのビルド・`xrift check`。警告も失敗にする）
+- CI: PR と `main` への push で、GitHub Actions のチェック `verify` が同じ入口 `./scripts/verify.sh` を実行する（Node 24、XRift CLI 0.26.0）
 - 開発サーバー: `npm ci` の後に `npm run dev`。表示された `Local:` の URL を開き、Ctrl-C で止める
 - `.xrift/` は commit しない（テンプレートに含まれていた作者のワールド ID を持ち込まないため）
